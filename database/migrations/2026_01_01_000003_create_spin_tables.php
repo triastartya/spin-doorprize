@@ -46,7 +46,7 @@ return new class extends Migration
             $t->id();
             $t->foreignId('event_id')->constrained()->cascadeOnDelete();
             $t->foreignId('employee_id')->constrained()->cascadeOnDelete();
-            $t->string('code', 6);
+            $t->string('code', 20);
             $t->decimal('latitude', 10, 7)->nullable();
             $t->decimal('longitude', 10, 7)->nullable();
             $t->decimal('accuracy', 8, 2)->nullable();
