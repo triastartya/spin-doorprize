@@ -20,7 +20,7 @@ Route::get('/', function () {
 
     return view('welcome', [
         'event' => $event,
-        'prizes' => $event?->prizes()->withCount(['winners as taken' => fn ($q) => $q->whereIn('status', ['menang', 'diserahkan'])])->get() ?? collect(),
+        'prizes' => $event?->prizes()->withCount(['winners as taken' => fn ($q) => $q->whereIn('status', ['menang', 'diserahkan'])])->orderBy('category')->orderBy('id')->get() ?? collect(),
     ]);
 });
 
