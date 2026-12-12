@@ -16,7 +16,6 @@
         <nav class="flex-1 space-y-6 overflow-y-auto px-3 py-5 text-[15px] font-semibold">
             <div><p class="mb-2 px-3 text-[10px] font-bold uppercase tracking-widest text-slate-400">Utama</p>
                 <a href="{{ url(auth()->user()?->role === 'operator' ? 'event' : 'dashboard') }}" class="nav-link {{ request()->is('dashboard') || request()->is('event') ? 'nav-active' : '' }}">Dashboard</a>
-                @if($spinRole)<a href="{{ url('operator') }}" class="nav-link {{ request()->is('operator') ? 'nav-active' : '' }}">Spin Doorprize</a>@endif
                 <a href="{{ url('operator/absensi-manual') }}" class="nav-link {{ request()->is('operator/absensi-manual') ? 'nav-active' : '' }}">Absensi Manual</a>
                 <a href="{{ url('operator/kupon') }}" class="nav-link {{ request()->is('operator/kupon*') ? 'nav-active' : '' }}">Penyerahan</a>
             </div>
